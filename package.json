@@ -44,7 +44,7 @@
     "dev": "tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc --noEmit && tsc --noEmit -p bench",
     "bench": "tsx bench/run.ts",
-    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test": "tsx --test src/*.test.ts",
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
