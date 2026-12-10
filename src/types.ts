@@ -17,6 +17,15 @@ export interface MarkdownChunk {
   tokenCount: number;
 }
 
+/**
+ * A tokenizer, for when you want exact token-level cuts. Token ids are only used to measure
+ * and to cut, so any BPE/WordPiece/SentencePiece tokenizer works.
+ */
+export interface Tokenizer {
+  encode(text: string): number[];
+  decode(ids: number[]): string;
+}
+
 /** A heading level to split on: `1`–`6`, or the `"h1"`–`"h6"` string form. */
 export type HeaderLevel = 1 | 2 | 3 | 4 | 5 | 6 | `h${1 | 2 | 3 | 4 | 5 | 6}`;
 
@@ -38,6 +47,22 @@ export interface SplitMarkdownOptions {
    * Defaults to tiktoken `cl100k_base`, which is loaded lazily on first use.
    */
   lengthFunction?: (text: string) => number;
+  /**
+   * Alternative to `lengthFunction`: measures with `encode(text).length` and, when a single line is
+   * longer than `maxTokens`, cuts it by token ids (linear time) instead of searching for the cut by
+   * measuring prefixes. Passing both throws a `TypeError`.
+   */
+  tokenizer?: Tokenizer;
+  /**
+   * Tokens repeated at the start of every part of a split section, taken from the end of the
+   * previous part (never across sections). Requires `maxTokens`, and must be `>= 0` and `< maxTokens`.
+   * Overlap is made of whole blocks (or whole lines of a paragraph/list), so it can be smaller than
+   * requested, or empty when the last block is larger than `overlapTokens`. Code blocks and tables are
+   * repeated only as a whole, so fences never break. `text` and `content` include the overlap, and
+   * the chunk still respects `maxTokens`.
+   * @default 0
+   */
+  overlapTokens?: number;
   /**
    * When a part has to be split to respect `maxTokens`, allow cutting fenced code blocks
    * (each part keeps its own fences). With `false`, code blocks stay whole even if they
