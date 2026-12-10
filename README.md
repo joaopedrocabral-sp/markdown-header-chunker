@@ -1,5 +1,9 @@
 # markdown-header-chunker
 
+[![npm](https://img.shields.io/npm/v/markdown-header-chunker)](https://www.npmjs.com/package/markdown-header-chunker)
+[![CI](https://github.com/joaopedrocabral-sp/markdown-header-chunker/actions/workflows/ci.yml/badge.svg)](https://github.com/joaopedrocabral-sp/markdown-header-chunker/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/markdown-header-chunker)](LICENSE)
+
 Header-aware Markdown chunker for RAG pipelines, in TypeScript.
 
 Splitting Markdown by heading is easy. The problem is what happens next: a paragraph like *"Refunds are accepted within 30 days."* embeds very differently once the vector also knows it lives under `# Billing` → `## Refunds`. This library splits by heading and **keeps the heading path attached to every chunk**, so your embeddings (and your similarity search) keep their context. It is the idea behind LangChain's Python `MarkdownHeaderTextSplitter`, with a synchronous, dependency-light TypeScript API and a few extras (token limits, code blocks and tables that survive splitting, setext headings).
@@ -116,7 +120,7 @@ Measured on the synthetic documents of [`bench/run.ts`](bench/run.ts) (default t
 Chunk boundaries are the same as before (within one chunk). The remaining time is mostly tiktoken itself. Run it yourself, on your machine (`BENCH_MB`, `BENCH_GIANT_KB` and `BENCH_JSON` tune it):
 
 ```bash
-pnpm --filter markdown-header-chunker bench
+pnpm bench
 ```
 
 ## Not (yet) included
@@ -125,4 +129,4 @@ pnpm --filter markdown-header-chunker bench
 
 ## License
 
-MIT
+MIT © João Pedro Cabral
