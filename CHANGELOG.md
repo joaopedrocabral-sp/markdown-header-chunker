@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Changed
+- Releases are published from GitHub Actions through npm trusted publishing (OIDC), without a long-lived token, so they carry provenance.
+
+### Fixed
+- The test script now works on Node 20 (the glob is expanded by the shell).
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
